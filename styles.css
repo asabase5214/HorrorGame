@@ -451,13 +451,17 @@ button:hover {
 @media (max-width: 800px) {
 
     #choices {
-        flex-wrap: nowrap;
-        gap: 8px;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
     }
 
     .path-card {
-        width: calc(50% - 4px);
-        min-width: 0;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
     }
 
 }
