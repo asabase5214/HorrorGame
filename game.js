@@ -1,6 +1,5 @@
 // Scenes
 
-alert(window.innerWidth);
 
 const scenes = {
 
