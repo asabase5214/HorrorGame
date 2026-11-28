@@ -452,11 +452,12 @@ button:hover {
 
     #choices {
         flex-wrap: nowrap;
+        gap: 8px;
     }
 
     .path-card {
-        width: 45vw;
-        max-width: none;
+        width: calc(50% - 4px);
+        min-width: 0;
     }
 
 }
