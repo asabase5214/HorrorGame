@@ -448,7 +448,7 @@ button:hover {
     }
 }
 
-@media (max-width: 1500px) {
+@media (max-width: 800px) {
 
     #choices {
         flex-wrap: nowrap;
