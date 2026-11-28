@@ -4,7 +4,7 @@ const scenes = {
 
     entrance: {
 
-        image: "HorrorGame/HorrorPhotos/entrance.jpeg",
+        image: "HorrorPhotos/entrance.JPEG",
 
         text:
             "The trail disappears into the woods.",
