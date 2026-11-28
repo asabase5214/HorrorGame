@@ -5,12 +5,8 @@ const scenes = {
     entrance: {
 
         image: "HorrorPhotos/entrance.JPEG",
-
-        text:
-            "The trail disappears into the woods.",
-
+        text: "The trail disappears into the woods.",
         transition: "normal",
-
         choices: [
             {
                 text: "Forward",
@@ -21,11 +17,8 @@ const scenes = {
     },
 
     path01: {
-
         image: "HorrorPhotos/path01-1.JPEG",
-
-        transition: "move",
-
+        transition: "normal",
         choices: [
             {
                 text: "Forward",
@@ -42,29 +35,112 @@ const scenes = {
 
     clearing: {
         image: "HorrorPhotos/clearing01.JPEG",
-
         text: "The trail splits into two paths.",
-
         transition: "normal",
-
         choices: [
             {
                 image: "HorrorPhotos/path01-2.JPEG",
                 label: "Left Path",
-                nextScene: "left01"
+                nextScene: "leftPath01"
             },
 
             {
                 image: "HorrorPhotos/path01-3.JPEG",
                 label: "Right Path",
-                nextScene: "right01"
+                nextScene: "rightPath01"
+            }
+        ]
+    },
+
+    leftPath01: {
+        image: "HorrorPhotos/path01-2.JPEG",
+        text: "Some text",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "leftPath02"
+            },
+
+            {
+                text: "Back",
+                nextScene: "clearing"
+            }
+        ]
+    },
+
+    rightPath01: {
+        image: "HorrorPhotos/path01-3.JPEG",
+        text: "Some text",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "rightPath02"
+            },
+            {
+                text: "Back",
+                nextScene: "clearing"
+            }
+        ]
+    },
+
+    leftPath02: {
+        image: "HorrorPhotos/path01-4.JPEG",
+        text: "Some text",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "ending01"
+            },
+            {
+                text: "Back",
+                nextScene: "leftPath01"
+            }
+        ]
+    },
+
+    rightPath02: {
+        image: "HorrorPhotos/path01-5.JPEG",
+        text: "Some text",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "ending02"
+            },
+            {
+                text: "Back",
+                nextScene: "rightPath01"
+            }
+        ]
+    },
+
+    ending01: {
+        image: "HorrorPhotos/path01-7.JPEG",
+        text: "Ending 1",
+        transition: "normal",
+        choices: [
+            {
+                text: "Try Again",
+                nextScene: "title"
+            }
+        ]
+    },
+
+    ending02: {
+        image: "HorrorPhotos/path01-8.JPEG",
+        text: "Ending 2",
+        transition: "normal",
+        choices: [
+            {
+                text: "Try Again",
+                nextScene: "title"
             }
         ]
     }
-
 };
-
-
 
 // DOM Elements
 
