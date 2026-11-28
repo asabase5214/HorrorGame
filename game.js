@@ -22,7 +22,7 @@ const scenes = {
 
     path01: {
 
-        image: "HorrorPhotos/path01-1.jpeg",
+        image: "HorrorPhotos/path01-1.JPEG",
 
         transition: "move",
 
@@ -41,7 +41,7 @@ const scenes = {
     },
 
     clearing: {
-        image: "HorrorPhotos/clearing01.jpeg",
+        image: "HorrorPhotos/clearing01.JPEG",
 
         text: "The trail splits into two paths.",
 
@@ -49,13 +49,13 @@ const scenes = {
 
         choices: [
             {
-                image: "HorrorPhotos/path01-2.jpeg",
+                image: "HorrorPhotos/path01-2.JPEG",
                 label: "Left Path",
                 nextScene: "left01"
             },
 
             {
-                image: "HorrorPhotos/path01-3.jpeg",
+                image: "HorrorPhotos/path01-3.JPEG",
                 label: "Right Path",
                 nextScene: "right01"
             }
