@@ -139,53 +139,7 @@ body::before {
     transform: translateY(0);
 }
 
-#static-screen {
-    position: fixed;
-    inset: 0;
-
-    background-image: url("static.png");
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    z-index: 10000;
-}
-
-#glimpse-screen {
-
-    position: fixed;
-    inset: 0;
-
-    background-size: cover;
-    background-position: center;
-
-    opacity: 0;
-
-    z-index: 10000;
-
-    pointer-events: none;
-}
-
-#white-fade {
-    position: fixed;
-    inset: 0;
-
-    background: red;
-
-    opacity: 0;
-
-    z-index: 999999;
-}
-
-#white-fade,
-#glimpse-screen,
-#static-screen {
-    transition: opacity 0.2s ease;
-}
-
 input[type="range"] {
-
     width: 100%;
 
     appearance: none;
@@ -195,16 +149,12 @@ input[type="range"] {
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-
     height: 4px;
-
     background: #444;
-
     border-radius: 2px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-
     appearance: none;
     -webkit-appearance: none;
 
@@ -212,9 +162,7 @@ input[type="range"]::-webkit-slider-thumb {
     height: 14px;
 
     border-radius: 50%;
-
     background: #d8d6cf;
-
     margin-top: -5px;
 }
 
@@ -245,7 +193,6 @@ input[type="range"]::-webkit-slider-thumb {
     gap: 20px;
 
     justify-content: center;
-
     flex-wrap: wrap;
 
 }
@@ -256,47 +203,34 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .path-card:hover {
-
     transform: scale(1.03);
-
     border-color: white;
 
 }
 
 .path-card img {
-
     width: 100%;
-
     height: auto;
-
     display: block;
 
 }
 
 .path-card p {
-
     text-align: center;
-
     padding: 10px;
 
 }
 
 #path-choices {
-
     display: flex;
-
     justify-content: center;
-
     gap: 20px;
-
     margin: 1rem 0;
 
 }
 
 .path-card {
-
     width: 250px;
-
     overflow: hidden;
 
 }
@@ -371,9 +305,7 @@ input[type="range"]::-webkit-slider-thumb {
     flex-direction: column;
 
     justify-content: flex-end;
-
     max-height: 100vh;
-
     overflow-y: auto;
 }
 
@@ -442,9 +374,7 @@ button:hover {
 
     #overlay {
         flex: 9;
-
         padding: 0.75rem;
-
         overflow-y: auto;
         min-height: 0;
     }
@@ -456,19 +386,14 @@ button:hover {
         justify-content: flex-end;
 
         gap: 0.5rem;
-
         max-height: none;
     }
 
     #choices button {
         flex: 1 1 calc(50% - 0.5rem);
-
         min-width: 0;
-
         width: auto;
-
         padding: 6px 10px;
-
         min-height: 32px;
     }
 }
@@ -476,16 +401,12 @@ button:hover {
 @media (max-width: 800px) {
 
     #path-choices {
-
         gap: 8px;
     }
 
     .path-card {
-
         flex: 1;
-
         width: auto;
-
         min-width: 0;
     }
 
