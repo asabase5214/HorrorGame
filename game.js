@@ -341,7 +341,7 @@ const scenes = {
             },
             {
                 text: "Back",
-                nextScene: "SleepGuyTangent"
+                nextScene: "SleepyGuyTangent"
             }
         ]
     },
