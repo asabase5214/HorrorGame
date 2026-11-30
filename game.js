@@ -328,7 +328,22 @@ const scenes = {
 
     SleepyGuy: {
         image: "",
-        text: "Sleepy guy",
+        text: () => {
+
+            if (gameState.sleepyGuyVisits === 1) {
+                return "Sleepy guy (Visits: 1)";
+            }
+
+            if (gameState.sleepyGuyVisits === 2) {
+                return "Sleepy guy (Visits: 2)";
+            }
+
+            if (gameState.sleepyGuyVisits === 3) {
+                return "Sleepy guy (Visits: 3)";
+            }
+
+            return "Sleepy guy (Visits: 4+)";
+        },
         transition: "normal",
         choices: [
             {
@@ -429,6 +444,12 @@ const scenes = {
             }
         ]
     }
+};
+
+// Game State
+
+const gameState = {
+    sleepyGuyVisits: 0
 };
 
 // DOM Elements
@@ -606,9 +627,23 @@ function normalTransition(sceneId) {
 
 }
 
+function visitScene(sceneId) {
+
+    if (sceneId === "SleepyGuy") {
+        gameState.sleepyGuyVisits++;
+    }
+
+}
+
 function loadScene(sceneId) {
 
     const scene = scenes[sceneId];
+
+    // Check for game state changes
+
+    visitScene(sceneId);
+
+    // Load scene
     
     sceneText.classList.remove("fade-visible");
     sceneText.classList.add("fade-hidden");
@@ -618,7 +653,10 @@ function loadScene(sceneId) {
 
     sceneScreen.style.backgroundImage = `url(${scene.image})`;
 
-    sceneText.textContent = scene.text;
+    sceneText.textContent =
+        typeof scene.text === "function"
+            ? scene.text()
+            : scene.text;
 
     choicesDiv.innerHTML = "";
     pathChoices.innerHTML = "";
