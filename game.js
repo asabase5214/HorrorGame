@@ -1,12 +1,11 @@
 // Scenes
 
-
 const scenes = {
 
     entrance: {
 
         image: "HorrorPhotos/entrance.JPEG",
-        text: "The trail disappears into the woods.",
+        text: "Idk something scary",
         transition: "normal",
         choices: [
             {
@@ -23,7 +22,7 @@ const scenes = {
         choices: [
             {
                 text: "Forward",
-                nextScene: "clearing"
+                nextScene: "clearing01Transition"
             },
 
             {
@@ -34,20 +33,27 @@ const scenes = {
 
     },
 
-    clearing: {
+    clearing01Transition: {
         image: "HorrorPhotos/clearing01.JPEG",
-        text: "The trail splits into two paths.",
-        transition: "normal",
+        text: "transition shot",
+        autoNextScene: "clearing01",
+        autoNextDelay: 2000,
+        choices: [],
+        transition: "longFade"
+    },
+
+    clearing01: {
+        image: "HorrorPhotos/clearing01.JPEG",
+        text: "actual clearing shot",
+        transition: "longFade",
         choices: [
             {
-                image: "HorrorPhotos/path01-2.JPEG",
-                label: "Left Path",
+                text: "Left Path",
                 nextScene: "leftPath01"
             },
 
             {
-                image: "HorrorPhotos/path01-3.JPEG",
-                label: "Right Path",
+                text: "Right Path",
                 nextScene: "rightPath01"
             }
         ]
@@ -160,7 +166,7 @@ const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
 const closeModal = document.getElementById("close-modal");
 
-const staticScreen = document.getElementById("static-screen");
+const pathChoices = document.getElementById("path-choices");
 
 const clickSound = new Audio("Audio/mouseClick.mp3");
 clickSound.volume = 0.6;
@@ -284,18 +290,6 @@ function transitionToScene(sceneId) {
             longFadeTransition(sceneId);
             break;
 
-        case "static":
-            staticTransition(sceneId);
-            break;
-
-        case "glimpse":
-            glimpseTransition(sceneId, scene.glimpseImage);
-            break;
-
-        case "reverseFade":
-            reverseFadeTransition(sceneId);
-            break;
-
         case "drift":
             driftTransition(sceneId);
             break;
@@ -340,39 +334,19 @@ function loadScene(sceneId) {
     sceneText.textContent = scene.text;
 
     choicesDiv.innerHTML = "";
+    pathChoices.innerHTML = "";
 
     scene.choices.forEach(choice => {
 
-        if (choice.image) {
+        const button = document.createElement("button");
 
-            const card = document.createElement("div");
+        button.textContent = choice.text;
 
-            card.classList.add("path-card");
+        button.addEventListener("click", () => {
+            transitionToScene(choice.nextScene);
+        });
 
-            card.innerHTML = `
-                <img src="${choice.image}">
-                <p>${choice.label}</p>
-            `;
-
-            card.addEventListener("click", () => {
-                transitionToScene(choice.nextScene);
-            });
-
-            choicesDiv.appendChild(card);
-
-        } else {
-
-            const button = document.createElement("button");
-
-            button.textContent = choice.text;
-
-            button.addEventListener("click", () => {
-                transitionToScene(choice.nextScene);
-            });
-
-            choicesDiv.appendChild(button);
-
-        }
+        choicesDiv.appendChild(button);
 
     });
 
@@ -385,6 +359,16 @@ function loadScene(sceneId) {
         choicesDiv.classList.remove("fade-hidden");
         choicesDiv.classList.add("fade-visible");
     }, 600);
+
+    if (scene.autoNextScene) {
+
+        setTimeout(() => {
+
+            transitionToScene(scene.autoNextScene);
+
+        }, scene.autoNextDelay || 1000);
+
+    }
 }
 
 function returnToTitle() {
@@ -468,76 +452,6 @@ function longFadeTransition(sceneId) {
         }, 2000);
 
     }, 2000);
-
-}
-
-function staticTransition(sceneId) {
-
-    setTimeout(() => {
-
-        fade.classList.remove("active");
-
-        setTimeout(() => {
-
-            staticScreen.style.opacity = "1";
-
-            setTimeout(() => {
-
-                staticScreen.style.opacity = "0";
-
-                loadScene(sceneId);
-
-            }, 300);
-
-        }, 800);
-
-    }, 800);
-
-}
-
-function glimpseTransition(sceneId, glimpseImage) {
-
-    const glimpse =
-        document.getElementById("glimpse-screen");
-
-    glimpse.style.backgroundImage =
-        `url(${glimpseImage})`;
-
-    glimpse.style.opacity = "1";
-
-    setTimeout(() => {
-
-        glimpse.style.opacity = "0";
-
-        loadScene(sceneId);
-
-    }, 1000);
-
-}
-
-function reverseFadeTransition(sceneId) {
-
-    const whiteFade = document.getElementById("white-fade");
-
-    console.log("reverse fade");
-    console.log(whiteFade);
-
-    setTimeout(() => {
-
-        whiteFade.style.opacity = "1";
-        console.log(
-            window.getComputedStyle(whiteFade).opacity
-        );
-
-        setTimeout(() => {
-
-            loadScene(sceneId);
-
-            whiteFade.style.opacity = "0";
-
-        }, 1500);
-
-    }, 1000);
 
 }
 
