@@ -2,6 +2,10 @@
 
 const scenes = {
 
+    // ======================================
+    // ========== ENTRANCE -- CLR1 ==========
+    // ======================================
+
     entrance: {
 
         image: "HorrorPhotos/entrance.JPEG",
@@ -19,6 +23,7 @@ const scenes = {
     path01: {
         image: "HorrorPhotos/path01-1.JPEG",
         transition: "normal",
+        text: "Path 01",
         choices: [
             {
                 text: "Forward",
@@ -49,101 +54,378 @@ const scenes = {
         choices: [
             {
                 text: "Left Path",
-                nextScene: "leftPath01"
+                nextScene: "CreekPath01"
             },
 
             {
                 text: "Right Path",
-                nextScene: "rightPath01"
+                nextScene: "CultPath01"
+            },
+
+            {
+                text: "Back",
+                nextScene: "path01"
             }
         ]
     },
 
-    leftPath01: {
+    // =============================================
+    // ========== CLR1 LEFT PATH -- CREEK ==========
+    // =============================================
+
+    CreekPath01: {
         image: "HorrorPhotos/path01-2.JPEG",
-        text: "Some text",
+        text: "Path to Creek",
         transition: "normal",
         choices: [
             {
                 text: "Forward",
-                nextScene: "leftPath02"
+                nextScene: "CreekFork1"
             },
 
             {
                 text: "Back",
-                nextScene: "clearing"
+                nextScene: "clearing01"
             }
         ]
     },
 
-    rightPath01: {
-        image: "HorrorPhotos/path01-3.JPEG",
-        text: "Some text",
-        transition: "normal",
-        choices: [
-            {
-                text: "Forward",
-                nextScene: "rightPath02"
-            },
-            {
-                text: "Back",
-                nextScene: "clearing"
-            }
-        ]
-    },
-
-    leftPath02: {
+    CreekFork1: {
         image: "HorrorPhotos/path01-4.JPEG",
-        text: "Some text",
+        text: "Creek Fork 1",
         transition: "normal",
         choices: [
             {
-                text: "Forward",
-                nextScene: "ending01"
+                text: "Left",
+                nextScene: "AxeWallScene"
+            },
+            {
+                text: "Right",
+                nextScene: "CreekPath02"
             },
             {
                 text: "Back",
-                nextScene: "leftPath01"
+                nextScene: "CreekPath01"
             }
         ]
     },
 
-    rightPath02: {
+    // ========== AXE WALL SCENE ==========
+
+    AxeWallScene: {
         image: "HorrorPhotos/path01-5.JPEG",
-        text: "Some text",
+        text: "The scene with the wall that you have to break with the axe",
+        transition: "normal",
+        choices: [
+            {
+                text: "Break wall",
+                nextScene: "TunnelEntrance"
+            },
+            {
+                text: "Back",
+                nextScene: "CreekFork1"
+            }
+        ]
+    },
+
+    TunnelEntrance: {
+        image: "",
+        text: "Tunnel",
+        transition: "normal",
+        choices: [
+            {
+                text: "Enter Tunnel",
+                nextScene: "TunnelScene1"
+            },
+            {
+                text: "Back",
+                nextScene: "AxeWallScene"
+            }
+        ]
+    },
+
+    // ========== CREEK PATH RIGHT ==========
+
+    CreekPath02: {
+        image: "HorrorPhotos/path01-6.JPEG",
+        text: "Creek Path 2",
         transition: "normal",
         choices: [
             {
                 text: "Forward",
-                nextScene: "ending02"
+                nextScene: "KindnessDeathChoice"
+            },
+            {
+                text: "Right",
+                nextScene: "CreekDeadEnd1"
             },
             {
                 text: "Back",
-                nextScene: "rightPath01"
+                nextScene: "CreekFork1"
             }
         ]
     },
 
-    ending01: {
+    KindnessDeathChoice: {
+        image: "",
+        text: "This is where you see your little sister",
+        transition: "normal",
+        choices: [
+            {
+                text: "Help",
+                nextScene: "AmeliaScene"
+            },
+            {
+                text: "Forward",
+                nextScene: "TurnBack"
+            },
+            {
+                text: "Back",
+                nextScene: "CreekPath02"
+            }
+        ]
+    },
+
+    TurnBack: {
+        image: "",
+        text: "Asks you if you wanna turn back",
+        transition: "normal",
+        choices: [
+            {
+                text: "Turn Back",
+                nextScene: "KindnessDeathChoice"
+            },
+            {
+                text: "Forward",
+                nextScene: "LogBridgeFork"
+            }
+        ]
+    },
+
+    // ========== LOG BRIDGE FORK ==========
+
+    LogBridgeFork: {
+        image: "",
+        text: "Fork with the log bridge",
+        transition: "normal",
+        choices: [
+            {
+                text: "Left Across Log Bridge",
+                nextScene: "LogBridgeMiniGame"
+            },
+            {
+                text: "Right",
+                nextScene: "SleepyGuyTangent"
+            },
+            {
+                text: "Forward",
+                nextScene: "CreekPath03"
+            },
+            {
+                text: "Back",
+                nextScene: "KindnessDeathChoice"
+            }
+        ]
+    },
+
+    // ========== LOG BRIDGE TANGENT ==========
+
+    LogBridgeMiniGame: {
+        image: "",
+        text: "This'll be the log bridge mini game",
+        transition: "normal",
+        choices: [
+            {
+                text: "Back",
+                nextScene: "LogBridgeFork"
+            }
+        ]
+    },
+
+    // ========== EXIT PATH ==========
+
+    CreekPath03: {
+        image: "",
+        text: "Path to exit",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "CreekPath04"
+            },
+            {
+                text: "Back",
+                nextScene: "LogBridgeFork"
+            }
+        ]
+    },
+
+    CreekPath04: {
+        image: "",
+        text: "Fork where you can catch a glimpse of the spaghetti guy",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "Exit"
+            },
+            {
+                text: "Right",
+                nextScene: "GlimpseScene"
+            },
+            {
+                text: "Back",
+                nextScene: "CreekPath03"
+            }
+        ]
+    },
+
+    GlimpseScene: {
+        image: "",
+        text: "Where you can see the spaghetti guy",
+        transition: "normal",
+        choices: [
+            {
+                text: "Back",
+                nextScene: "CreekPath04"
+            }
+        ]
+    },
+
+    Exit: {
+        image: "",
+        text: "Exit",
+        transition: "normal",
+        choices: [
+            {
+                text: "Leave",
+                nextScene: "Ending1"
+            },
+            {
+                text: "Back",
+                nextScene: "CreekPath04"
+            }
+        ]
+    },
+    
+    // ========== SLEEPY GUY TANGENT ==========
+
+    SleepyGuyTangent: {
+        image: "",
+        text: "Path to sleepy guy",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "SleepyGuy"
+            },
+            {
+                text: "Back",
+                nextScene: "LogBridgeFork"
+            }
+        ]
+    },
+
+    SleepyGuy: {
+        image: "",
+        text: "Sleepy guy",
+        transition: "normal",
+        choices: [
+            {
+                text: "Talk to him",
+                nextScene: "SleepyGuyDialogue"
+            },
+            {
+                text: "Forward",
+                nextScene: "WallPuzzle"
+            },
+            {
+                text: "Back",
+                nextScene: "SleepGuyTangent"
+            }
+        ]
+    },
+
+    WallPuzzle: {
+        image: "",
+        text: "This is the puzzle to get through the wall into the field",
+        transition: "normal",
+        choices: [
+            {
+                text: "Puzzle",
+                nextScene: "WallPuzzlePuzzle"
+            },
+            {
+                text: "Back",
+                nextScene: "SleepyGuy"
+            }
+        ]
+    },
+
+    // ========== HELP AMELIA ==========
+
+    // =============================================
+    // ========== CLR1 RIGHT PATH -- CULT ==========
+    // =============================================
+
+    CultPath01: {
+        image: "HorrorPhotos/path01-5.JPEG",
+        text: "Cult Path 1",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "CultPathCampfire"
+            },
+            {
+                text: "Right",
+                nextScene: "CultPathDeadEnd1"
+            },
+            {
+                text: "Back",
+                nextScene: "clearing01"
+            }
+        ]
+    },
+
+    CultPathCampfire: {
+        image: "HorrorPhotos/path01-6.JPEG",
+        text: "Cult Path Campfire Scene",
+        transition: "normal",
+        choices: [
+            {
+                text: "Forward",
+                nextScene: "CultPathDeadEnd2"
+            },
+            {
+                text: "Back",
+                nextScene: "CultPath01"
+            }
+        ]
+    },
+
+    // ========== CULT DEAD ENDS ==========
+
+    CultPathDeadEnd1: {
         image: "HorrorPhotos/path01-7.JPEG",
-        text: "Ending 1",
+        text: "Cult Path Dead End 1",
         transition: "normal",
         choices: [
             {
-                text: "Try Again",
-                nextScene: "title"
+                text: "Back",
+                nextScene: "CultPath01"
             }
         ]
     },
 
-    ending02: {
+    CultPathDeadEnd2: {
         image: "HorrorPhotos/path01-8.JPEG",
-        text: "Ending 2",
+        text: "Cult Path Dead End 2",
         transition: "normal",
         choices: [
             {
-                text: "Try Again",
-                nextScene: "title"
+                text: "Back",
+                nextScene: "CultPathCampfire"
             }
         ]
     }
@@ -170,6 +452,9 @@ const pathChoices = document.getElementById("path-choices");
 
 const clickSound = new Audio("Audio/mouseClick.mp3");
 clickSound.volume = 0.6;
+
+//const footsteps = new Audio("Audio/footsteps.mp3");
+//footsteps.volume = 0.3;
 
 const fade = document.getElementById("fade");
 
@@ -269,6 +554,8 @@ function transitionToScene(sceneId) {
         returnToTitle();
         return;
     }
+
+
 
     const scene = scenes[sceneId];
 
